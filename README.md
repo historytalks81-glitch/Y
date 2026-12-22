@@ -24,8 +24,3 @@ Put the voiceover at `assets/voiceover.mp3` (if it is missing the video is rende
 
 ## Render on GitHub
 Upload this whole folder (keep `.github`) to a new repo -> Actions -> *Render video* -> Run workflow -> download the artifact.
-
-## This project: "What if India and Pakistan had never split?"
-* 720x1280, 30 fps, 64 s, voiceover in `assets/voiceover.mp3`, transcript in `transcript.txt`.
-* No route line (WAYPOINTS are dummies, nothing is drawn). Finale globe has no line either.
-* Render on GitHub: upload the folder (keep `.github`) -> Actions -> Render video -> Run (leave the box empty for the full video, or type e.g. 12 for a 12-second preview).

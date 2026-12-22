@@ -1,231 +1,125 @@
-"""
-story.py - "What if India and Pakistan had never split?"  (what-if explainer, NO route line)
-Times come from a word-level forced alignment of assets/voiceover.mp3 (silences already removed).
-"""
+"""Story: What if the Himalayas vanished overnight?  (no route line)"""
 AUDIO_FILE = "voiceover.mp3"
-VIDEO_END = 64.05
-UNROLL_CUT = -180.0
+VIDEO_END = 68.0
 HOOK_EASE = True
 HOOK_BLUR = 2.0
-AVATAR_CAP = (170, 40, 40)
 CAPTION = dict(size=42, y=1060)
-
-PHRASES = [
-    ('What if India and Pakistan had never split?', 0.06, 2.49, {'pakistan', 'india', 'split'}),
-    ('Imagine waking up in one country', 2.49, 4.30, {'country'}),
-    ('of 1.7 billion people.', 4.30, 6.37, {'billion', '1.7'}),
-    ('First, there would be one central bank.', 6.37, 8.35, {'bank'}),
-    ('One rupee in every pocket,', 8.35, 9.72, {'rupee'}),
-    ('from Karachi to Kolkata.', 9.72, 11.00, {'karachi', 'kolkata'}),
-    ('No exchange rates,', 11.00, 11.87, {'rates'}),
-    ('and no border money changers.', 11.87, 13.39, {'changers'}),
-    ('Amritsar and Lahore', 13.39, 14.48, {'amritsar', 'lahore'}),
-    ('are only about 50 kilometers apart.', 14.48, 16.36, {'apart', '50'}),
-    ('Instead of a closed border,', 16.36, 17.53, {'closed'}),
-    ('they would be one busy trade corridor.', 17.80, 19.71, {'trade', 'corridor'}),
-    ('Trains would run straight', 19.71, 20.86, {'trains'}),
-    ('from Karachi to Delhi to Mumbai.', 20.86, 22.71, {'karachi', 'mumbai', 'delhi'}),
-    ('One railway network,', 22.71, 23.63, {'railway'}),
-    ('one ticket.', 23.63, 24.20, {'ticket'}),
-    ('Karachi and Mumbai would be sister ports', 24.20, 26.16, {'karachi', 'ports', 'mumbai'}),
-    ('of the same economy,', 26.16, 27.09, {'economy'}),
-    ('shipping goods across the Arabian Sea.', 27.09, 28.93, {'arabian'}),
-    ('And cricket?', 28.93, 29.45, {'cricket'}),
-    ('One national team.', 29.45, 30.46, {'team'}),
-    ('Imagine one batting lineup', 30.46, 31.89, {'batting'}),
-    ('with stars from Lahore, Delhi and Mumbai.', 31.89, 34.22, {'mumbai', 'delhi', 'lahore'}),
-    ('The biggest rivalry would be between', 34.22, 35.76, {'rivalry'}),
-    ('your own city teams.', 35.76, 36.92, {'city'}),
-    ('Bollywood and the film studios of Lahore', 36.92, 38.88, {'bollywood', 'lahore'}),
-    ('would become one giant industry,', 38.88, 40.83, {'giant'}),
-    ('with one audience of hundreds of millions.', 40.83, 42.91, {'hundreds', 'millions'}),
-    ('The Indus rivers would be managed', 42.91, 44.29, {'indus'}),
-    ('by one government,', 44.29, 45.17, {'government'}),
-    ('from the Himalayas to the Arabian Sea.', 45.17, 46.93, {'arabian', 'himalayas'}),
-    ("You'd carry one passport.", 46.93, 48.14, {'passport'}),
-    ('Visit Lahore for the weekend,', 48.14, 49.23, {'lahore'}),
-    ('no visa needed.', 49.23, 50.02, {'visa'}),
-    ('And one flag would fly over every border post,', 50.02, 52.67, {'flag'}),
-    ('though nobody can say what it would look like.', 52.67, 54.52, {'nobody'}),
-    ("Of course, it's just a fantasy.", 54.52, 56.26, {'fantasy'}),
-    ('Real life took a different road.', 56.26, 57.58, {'road'}),
-    ('But imagining it shows', 57.58, 58.70, {'imagining'}),
-    ('how close these neighbors are on the map.', 58.70, 60.52, {'close', 'map'}),
-    ('1.7 billion people.', 60.52, 62.35, {'billion', '1.7'}),
-    ('1 currency.', 62.35, 63.08, {'currency'}),
-    ('1 what-if.', 63.08, 64.05, {'what-if'})
-]
-
-# no travelling line in this video: two dummy waypoints, the schedule keeps the tip at 0 -> nothing is drawn
-WAYPOINTS = [("A", 67.0, 24.9, "w"), ("B", 74.6, 31.6, "w")]
-ROUTE_SCHEDULE = [(0.0, "A"), (99.0, "A")]
-ROUTE_HIDE = []
+PHRASES = [('What if the Himalayas vanished overnight?', 0.0, 2.24, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('In a single night, the highest wall on Earth would be gone,', 2.37, 5.18, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('and India and Pakistan would be wide open.', 5.31, 7.41, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('First, the cold.', 7.54, 8.229999999999999, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('Today, the mountains block freezing winds from Central Asia.', 8.36, 11.159999999999998, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('Without them, cold, dry air could pour straight onto the plains.', 11.29, 14.35, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('Next, the monsoon.', 14.48, 15.33, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('The mountains trap warm, moist air over the subcontinent.', 15.46, 18.28, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('In climate models, when the Himalayas are made lower,', 18.41, 20.720000000000002, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('the monsoon grows steadily weaker.', 20.85, 22.46, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('With no wall, the rains could shrink.', 22.59, 24.130000000000003, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('Then, the rivers.', 24.26, 24.990000000000002, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('The Indus, the Ganges and the Brahmaputra', 25.12, 27.17, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('all begin in these mountains.', 27.3, 28.720000000000002, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('The Indus would feel it first.', 28.85, 30.060000000000002, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('In the pre-monsoon season,', 30.19, 31.41, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('up to 60% of its irrigation water comes from snow and glacier melt.', 31.54, 35.11, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('The Ganges depends far less on meltwater,', 35.24, 37.33, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('because the monsoon dominates its flow.', 37.46, 39.12, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('But if the rain weakens, so does the river.', 39.25, 41.12, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('Farms would feel it too.', 41.25, 42.21, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('About 129 million farmers in the Indus and Ganges plains', 42.34, 45.989999999999995, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('depend on snow and glacier melt.', 46.12, 47.65, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('And the Indus basin holds the largest irrigation system in the world.', 47.78, 50.96, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('Fields could dry out.', 51.09, 51.919999999999995, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('Wheat belts could shrink.', 52.05, 52.97, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('And both countries would face it together.', 53.1, 54.75, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ("Of course, it's only a thought experiment.", 54.88, 56.55, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('Mountains take millions of years to build,', 56.68, 58.55, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ("and they won't vanish overnight.", 58.68, 59.739999999999995, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ("But it shows how much of the region's weather, water and food", 59.87, 63.26, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('hangs on a single wall.', 63.39, 64.75, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('3 rivers.', 64.88, 65.48, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('2 countries.', 65.61, 66.28, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'}), ('1 wall.', 66.41, 67.9, {'highest', 'monsoon', 'warm', 'thought', 'water', 'shrink', '129', 'vanished', 'fields', 'food', '3', 'india', 'wall', '2', 'himalayas', 'gone', 'brahmaputra', 'overnight', 'irrigation', '60%', 'glacier', 'meltwater', 'rains', 'melt', 'largest', 'wheat', 'experiment', 'millions', 'ganges', 'rivers', 'million', '1', 'weather', 'snow', 'freezing', 'cold', 'weaker', 'indus', 'together', 'farmers', 'moist', 'pakistan'})]
+WORD_TIMES = [[[0.0, 0.22], [0.22, 0.35], [0.35, 0.44], [0.44, 1.16], [1.16, 1.8], [1.8, 2.37]], [[2.37, 2.46], [2.46, 2.5], [2.5, 2.99], [2.99, 3.42], [3.42, 3.5], [3.5, 4.0], [4.0, 4.19], [4.19, 4.34], [4.34, 4.64], [4.64, 4.76], [4.76, 4.86], [4.86, 5.31]], [[5.31, 5.48], [5.48, 5.83], [5.83, 6.0], [6.0, 6.61], [6.61, 6.76], [6.76, 6.87], [6.87, 7.3], [7.3, 7.54]], [[7.54, 7.9], [7.9, 7.98], [7.98, 8.36]], [[8.36, 8.91], [8.91, 8.99], [8.99, 9.39], [9.39, 9.67], [9.67, 10.17], [10.17, 10.44], [10.44, 10.58], [10.58, 10.94], [10.94, 11.29]], [[11.29, 11.59], [11.59, 11.77], [11.77, 12.2], [12.2, 12.54], [12.54, 12.82], [12.82, 12.96], [12.96, 13.21], [13.21, 13.68], [13.68, 13.9], [13.9, 14.0], [14.0, 14.48]], [[14.48, 14.81], [14.81, 14.89], [14.89, 15.46]], [[15.46, 15.54], [15.54, 15.94], [15.94, 16.25], [16.25, 16.78], [16.78, 17.16], [17.16, 17.49], [17.49, 17.65], [17.65, 17.73], [17.73, 18.41]], [[18.41, 18.5], [18.5, 18.83], [18.83, 19.23], [19.23, 19.42], [19.42, 19.48], [19.48, 20.0], [20.0, 20.06], [20.06, 20.27], [20.27, 20.85]], [[20.85, 20.92], [20.92, 21.54], [21.54, 21.78], [21.78, 22.18], [22.18, 22.59]], [[22.59, 22.7], [22.7, 22.86], [22.86, 23.25], [23.25, 23.32], [23.32, 23.71], [23.71, 23.82], [23.82, 24.26]], [[24.26, 24.53], [24.53, 24.6], [24.6, 25.12]], [[25.12, 25.26], [25.26, 25.73], [25.73, 25.84], [25.84, 26.4], [26.4, 26.6], [26.6, 26.67], [26.67, 27.3]], [[27.3, 27.67], [27.67, 28.08], [28.08, 28.2], [28.2, 28.4], [28.4, 28.85]], [[28.85, 28.99], [28.99, 29.33], [29.33, 29.44], [29.44, 29.66], [29.66, 29.73], [29.73, 30.19]], [[30.19, 30.27], [30.27, 30.35], [30.35, 31.06], [31.06, 31.54]], [[31.54, 31.63], [31.63, 31.73], [31.73, 32.67], [32.67, 32.74], [32.74, 32.87], [32.87, 33.41], [33.41, 33.69], [33.69, 33.96], [33.96, 34.1], [34.1, 34.54], [34.54, 34.67], [34.67, 35.0], [35.0, 35.24]], [[35.24, 35.32], [35.32, 35.79], [35.79, 36.14], [36.14, 36.44], [36.44, 36.73], [36.73, 36.88], [36.88, 37.46]], [[37.46, 37.68], [37.68, 37.75], [37.75, 38.32], [38.32, 38.8], [38.8, 38.95], [38.95, 39.25]], [[39.25, 39.34], [39.34, 39.44], [39.44, 39.51], [39.51, 39.79], [39.79, 40.45], [40.45, 40.73], [40.73, 40.87], [40.87, 40.94], [40.94, 41.25]], [[41.25, 41.62], [41.62, 41.71], [41.71, 41.94], [41.94, 42.05], [42.05, 42.34]], [[42.34, 42.56], [42.56, 43.68], [43.68, 44.17], [44.17, 44.63], [44.63, 44.69], [44.69, 44.85], [44.85, 45.17], [45.17, 45.31], [45.31, 45.68], [45.68, 46.12]], [[46.12, 46.62], [46.62, 46.75], [46.75, 47.12], [47.12, 47.24], [47.24, 47.53], [47.53, 47.78]], [[47.78, 47.87], [47.87, 47.96], [47.96, 48.25], [48.25, 48.59], [48.59, 48.9], [48.9, 48.96], [48.96, 49.52], [49.52, 50.03], [50.03, 50.37], [50.37, 50.5], [50.5, 50.57], [50.57, 51.09]], [[51.09, 51.41], [51.41, 51.54], [51.54, 51.83], [51.83, 52.05]], [[52.05, 52.26], [52.26, 52.54], [52.54, 52.68], [52.68, 53.1]], [[53.1, 53.23], [53.23, 53.48], [53.48, 53.95], [53.95, 54.06], [54.06, 54.34], [54.34, 54.44], [54.44, 54.88]], [[54.88, 54.96], [54.96, 55.36], [55.48, 55.63], [55.63, 55.85], [55.85, 55.9], [55.9, 56.13], [56.13, 56.68]], [[56.68, 57.02], [57.02, 57.24], [57.24, 57.78], [57.78, 57.86], [57.86, 58.15], [58.15, 58.22], [58.22, 58.68]], [[58.68, 58.79], [58.79, 58.85], [58.85, 59.11], [59.11, 59.46], [59.46, 59.87]], [[59.87, 59.96], [59.96, 60.03], [60.03, 60.41], [60.41, 60.68], [60.68, 60.98], [60.98, 61.07], [61.07, 61.15], [61.15, 61.55], [61.55, 62.04], [62.18, 62.57], [62.57, 62.81], [62.81, 63.39]], [[63.39, 63.8], [63.8, 63.92], [63.92, 63.95], [63.95, 64.5], [64.5, 64.88]], [[64.88, 65.15], [65.15, 65.61]], [[65.61, 65.82], [65.82, 66.41]], [[66.41, 66.61], [66.61, 67.03]]]
+# The engine needs two waypoints; the schedule stays at 0, so no line is ever drawn.
+WAYPOINTS = [("a", 86.9, 28.0, "w"), ("b", 87.9, 28.0, "w")]
+ROUTE_SCHEDULE = [(0.0, 0.0), (68.0, 0.0)]
 WALKER = None
 
-KAR = (67.01, 24.86); KOL = (88.36, 22.57); DEL = (77.21, 28.61); MUM = (72.88, 19.08)
-LAH = (74.36, 31.55); AMR = (74.87, 31.63); WAG = (74.6, 31.58)
-BLUE = (40, 150, 240); RED = (210, 36, 46); GREEN = (30, 170, 80); ROYAL = (50, 90, 190); TEAL = (30, 110, 200)
+ARC = [(72.5,35.8),(75,35),(77.5,33.2),(79.5,31.5),(82,30),(84.5,29),(87,28.3),(89.5,28.3),(92,28.3),(95,29.3),(96,28.2),(93,27.2),(89,26.9),(86,27),(82.5,28.3),(79,30),(76,32.3),(73,34)]
+INDUS = [(81.3,31.3),(79.6,32.8),(77.5,34.2),(75.8,35.2),(74.6,35.7),(73.2,35.4),(72.7,34.1),(71.6,32.8),(70.8,31),(70.3,29),(69,27.6),(68.3,26.3),(68,24.8),(67.4,24)]
+GANGES = [(78.9,30.9),(78.2,30),(78.1,28.7),(79.8,27.2),(81.8,25.4),(83.9,25.6),(85.9,25.4),(87.9,24.9),(88.8,23.8),(89.8,23.4),(90.5,22.5)]
+BRAHMA = [(82,30.4),(85,29.3),(88.5,29.3),(91.5,29.3),(94,29.4),(95.3,29),(95.2,28),(93.5,26.8),(91.5,26.2),(89.9,26),(89.7,24.6),(89.8,23.4)]
+PLAIN = [(70,33),(74,33),(78,30),(84,27.5),(88,26),(89,23),(85,24),(79,26),(75,28),(70,27),(68,25),(69,29)]
+IBASIN = [(71,34),(74.5,33),(75,30),(72,28),(70,25),(67.5,24),(67.5,27),(69.5,30)]
+WHEAT = [(71.5,32),(75,32.5),(78,30),(83,27.5),(83,25.5),(78,26),(74,29),(71,30)]
+WHEAT2 = [(73.5,31.3),(76,31.5),(78,29.3),(80,28),(79,27),(75,29)]
+PEAKS = [(74.5,35.2),(78,32.8),(81.5,30.2),(85,28.6),(88.5,28),(92,28),(95,28.8)]
 
+def tag(text, geo, t0, t1, size=60, mode="white", rot=-4, dy=0, dx=0):
+    return dict(type="tag", text=text, geo=geo, t0=t0, t1=t1, size=size, mode=mode, rot=rot, dx=dx, dy=dy, fade=0.2)
+def top(text, t0, t1, mode="red", size=60, y=190):
+    return dict(type="tag", text=text, screen=(360, y), t0=t0, t1=t1, size=size, mode=mode, rot=-3, fade=0.2)
+def icon(kind, geo, t0, t1, r=46, fill=(40,150,240), dx=0, dy=0, **k):
+    return dict(type="icon", kind=kind, geo=geo, t0=t0, t1=t1, r=r, fill=fill, dx=dx, dy=dy, fade=0.25, **k)
+def arrow(a, b, t0, t1, color=(255,255,255)):
+    return dict(type="arrow", a=dict(geo=a), b=dict(geo=b), t0=t0, t1=t1, color=color, width=10, grow=0.9)
+def poly(coords, t0, t1, color, line, alpha=0.35):
+    return dict(type="poly", coords=coords, t0=t0, t1=t1, color=color, line=line, alpha=alpha, fade=0.3)
+def river(coords, t0, t1, color=(80,210,255), width=7):
+    return dict(type="line", coords=coords, t0=t0, t1=t1, color=color, width=width)
+def country(n, t0, t1, color, alpha=0.3):
+    return dict(type="country", names=[n], color=color, alpha=alpha, t0=t0, t1=t1)
+
+# (time, lon, lat, zoom, rotation, tilt)
 CAMERA = [
-    (0.0, 74.4, 31.5, 72.0, -38, 58),          # hook: extreme close-up above the Lahore-Amritsar border
-    (1.9, 78.0, 24.5, 14.0, 0, 36),            # landing: all of South Asia
-    (3.2, 78.5, 25.0, 15.0, 8, 40),
-    (5.0, 79.0, 25.5, 17.0, -8, 42),           # 1.7 billion people
-    (6.4, 77.4, 27.6, 26.0, 6, 44),            # central bank, Delhi
-    (8.3, 69.0, 25.5, 34.0, -12, 46),          # rupee, Karachi
-    (10.0, 70.0, 25.0, 30.0, -6, 46),
-    (10.9, 87.0, 23.0, 34.0, 10, 46),          # whip -> Kolkata
-    (12.0, 86.0, 23.5, 32.0, 14, 46),
-    (13.4, 74.6, 31.6, 95.0, -10, 48),         # whip -> Amritsar / Lahore
-    (16.2, 74.6, 31.6, 92.0, -4, 46),
-    (17.8, 74.6, 31.6, 72.0, 6, 48),
-    (19.7, 74.0, 31.6, 60.0, 10, 48),
-    (20.9, 72.6, 24.4, 34.0, 8, 44),           # whip -> Karachi / Delhi / Mumbai
-    (22.7, 72.6, 24.2, 32.0, -6, 46),
-    (24.2, 70.2, 22.2, 40.0, -14, 48),         # sister ports
-    (27.0, 69.5, 21.5, 34.0, -8, 46),
-    (28.9, 72.0, 24.5, 22.0, 10, 42),          # cricket
-    (31.9, 75.0, 25.5, 24.0, -8, 44),
-    (34.2, 75.0, 25.5, 26.0, 8, 44),
-    (36.9, 73.0, 19.6, 46.0, -10, 46),         # Bollywood, Mumbai
-    (38.3, 74.4, 31.0, 42.0, 8, 46),           # -> Lahore studios
-    (40.0, 74.5, 27.0, 17.0, -6, 42),
-    (42.9, 73.6, 30.0, 23.0, -16, 48),         # Indus
-    (45.1, 76.0, 33.0, 34.0, -10, 48),         # Himalayas
-    (46.9, 68.4, 24.8, 36.0, 12, 48),          # -> Arabian Sea / delta
-    (48.1, 74.4, 31.5, 46.0, 6, 46),           # weekend in Lahore
-    (50.0, 74.4, 31.5, 52.0, -6, 46),
-    (50.4, 71.6, 27.7, 26.0, -14, 44),         # border posts
-    (53.0, 71.6, 27.7, 24.0, 6, 40),
-    (54.6, 76.0, 25.0, 9.0, 0, 34),            # "just a fantasy": pull out
-    (57.0, 76.0, 25.0, 12.0, 8, 38),
-    (58.7, 74.6, 31.6, 30.0, -8, 46),          # how close on the map
-    (60.4, 74.6, 31.6, 90.0, 0, 46),
-    (64.5, 74.6, 31.6, 90.0, 0, 46),
+ (0.0,86.9,28.0,72,-30,58),(1.9,83,29.5,15,0,36),(2.4,83,29.5,15,1,37),(5.2,84,30,19,10,46),
+ (7.4,76,27,14,-6,40),(8.4,79,33,13,-10,42),(11.2,79,36,10,6,46),(14.4,79,29,16,-10,48),
+ (15.6,82,23,12,4,40),(18.4,84,27,15,14,50),(20.9,83,28,18,-8,48),(24.2,79,22,11,8,38),
+ (25.2,82,29,15,-8,40),(28.8,81,30,17,10,46),(30.2,73,31,22,-10,48),(35.1,73,30,30,6,46),
+ (37.5,83,26,24,-8,48),(41.2,83,26,19,8,42),(46.1,78,28,17,-10,46),(47.8,73,30,24,8,50),
+ (51.1,76,29,28,-6,46),(53.1,76,29,21,6,44),(54.9,78,27,11,0,36),(58.7,85,31,18,-12,52),
+ (60.0,84,29,22,6,50),(63.4,82,28,12,0,36),(68,82,28,10,0,34),
 ]
+
+CAMERA = [c if c[0] < 2.5 else (c[0],c[1],c[2],c[3]*1.25,c[4],c[5]) for c in CAMERA]
 
 EVENTS = [
-    # ---- HOOK (0 - 2.5)
-    dict(type="badge", geo=(74.4, 31.5), t0=0.12, t1=3.0, fade=1.2, r=52, world=14, exp=1.15, rmin=20, rmax=270, shape="hex", spin=-34),
-    dict(type="country", names=["India"], color=(255, 150, 40), alpha=0.50, t0="w0:never", t1="w1:one", fade=0.3),
-    dict(type="country", names=["Pakistan"], color=(30, 170, 80), alpha=0.55, t0="w0:never", t1="w1:one", fade=0.3),
-    dict(type="tag", text="WHAT IF?", screen=(360, 250), t0=1.55, t1="p0e", size=104, rot=-5, mode="red"),
-    # ---- 1  one country
-    dict(type="country", names=["India", "Pakistan"], color=(40, 150, 240), alpha=0.50, t0="w1:one", t1="p5e", fade=0.6, **{"in": 0.6}),
-    dict(type="tag", text="ONE COUNTRY", screen=(360, 250), t0="w1:one", t1="p2", size=96, rot=4, mode="blue"),
-    # ---- 2  1.7 billion
-    dict(type="counter", fmt="{n} MILLION", final_fmt="1.7 BILLION", n0=0, n1=1700, screen=(360, 250), c0="w2:1.7", c1="w2:people", t0="p2", t1="p2e", size=88, mode="white", final_mode="yellow", rot=-3),
-    dict(type="tag", text="PEOPLE", screen=(360, 340), t0="w2:people", t1="p3", size=64, rot=3, mode="white"),
-    # ---- 3  one central bank
-    dict(type="pin", geo=DEL, t0="p3", t1="p3e"),
-    dict(type="icon", kind="house", geo=DEL, dy=-120, t0="w3:central", t1="p3e", r=62, fill=ROYAL, world=26, rmin=40, rmax=84),
-    dict(type="tag", text="ONE CENTRAL BANK", screen=(360, 250), t0="w3:one", t1="p3e", size=50, rot=-4, mode="blue"),
-    # ---- 4/5  one rupee, Karachi -> Kolkata
-    dict(type="tag", text="ONE RUPEE", geo=KAR, dy=-190, t0="w4:one", t1="p5", size=84, rot=-6, mode="yellow"),
-    dict(type="icon", kind="loop", geo=KAR, dy=-90, t0="w4:rupee", t1="p5", r=58, fill=BLUE, world=34, rmin=36, rmax=80),
-    dict(type="pin", geo=KAR, t0="w5:karachi", t1="w5:kolkata"),
-    dict(type="tag", text="KARACHI", geo=KAR, dy=-90, t0="w5:karachi", t1="w5:kolkata", size=56, rot=-4, mode="white"),
-    dict(type="pin", geo=KOL, t0="w5:kolkata", t1="p7"),
-    dict(type="tag", text="KOLKATA", geo=KOL, dy=-110, t0="w5:kolkata", t1="p7", size=60, rot=4, mode="white"),
-    # ---- 6/7  no exchange rates, no money changers
-    dict(type="icon", kind="loop", geo=KOL, dx=-120, dy=-250, t0="p6", t1="p7e", r=62, fill=BLUE, fill_to=RED, t_change="w6:rates", slash_t0="w6:rates+0.25", world=32, rmin=40, rmax=84),
-    dict(type="tag", text="NO EXCHANGE RATES", screen=(360, 250), t0="w6:exchange", t1="p7", size=44, rot=-5, mode="red"),
-    dict(type="tag", text="NO MONEY CHANGERS", screen=(360, 250), t0="w7:money", t1="p7e", size=44, rot=5, mode="red"),
-    # ---- 8/9  Amritsar & Lahore, 50 km
-    dict(type="pin", geo=LAH, t0="w8:amritsar", t1="p12"),
-    dict(type="pin", geo=AMR, t0="w8:amritsar", t1="p12"),
-    dict(type="tag", text="AMRITSAR", geo=AMR, dx=150, dy=-150, t0="w8:amritsar", t1="p10", size=58, rot=5, mode="white"),
-    dict(type="tag", text="LAHORE", geo=LAH, dx=-150, dy=-150, t0="w8:lahore", t1="p10", size=58, rot=-5, mode="white"),
-    dict(type="arrow", a=dict(geo=LAH), b=dict(geo=AMR), gap=8, lift=-4, t0="w9:are", t1="p10", grow=0.7, color=(255, 255, 255), width=5, dash=(10, 12), head=False),
-    dict(type="tag", text="50 KM", screen=(360, 300), t0="w9:50", t1="p10", size=110, rot=-4, mode="red"),
-    # ---- 10  closed border -> 11 trade corridor
-    dict(type="icon", kind="jail", screen=(360, 490), t0="w10:closed", t1="p11+0.9", r=70, fill=(190, 30, 44), slash_t0="p11"),
-    dict(type="tag", text="CLOSED BORDER", screen=(360, 360), t0="w10:closed", t1="p11", size=62, rot=-4, mode="red"),
-    dict(type="poly", coords=[(74.14, 31.44), (74.60, 31.52), (75.02, 31.58), (75.02, 31.74), (74.60, 31.66), (74.14, 31.60)], color=(40, 200, 90), line=(210, 255, 210), alpha=0.75, t0="p11", t1="p12", fade=0.5),
-    dict(type="icon", kind="car", screen=(360, 490), t0="w11:one+0.2", t1="p12", r=70, fill=GREEN),
-    dict(type="tag", text="ONE TRADE CORRIDOR", screen=(360, 360), t0="w11:busy", t1="p12", size=42, rot=4, mode="blue"),
-    # ---- 12/13  trains Karachi - Delhi - Mumbai
-    dict(type="pin", geo=KAR, t0="p12", t1="p14"),
-    dict(type="pin", geo=DEL, t0="p12", t1="p14"),
-    dict(type="pin", geo=MUM, t0="p12", t1="p14"),
-    dict(type="icon", kind="train", geo=DEL, dy=-130, t0="w12:trains", t1="p14", r=62, fill=BLUE, world=32, rmin=44, rmax=84),
-    dict(type="tag", text="KARACHI", geo=KAR, dx=-10, dy=60, t0="w13:karachi", t1="p14", size=44, rot=-4, mode="white"),
-    dict(type="tag", text="DELHI", geo=DEL, dy=-250, t0="w13:delhi", t1="p14", size=44, rot=4, mode="white"),
-    dict(type="tag", text="MUMBAI", geo=MUM, dx=-40, dy=60, t0="w13:mumbai", t1="p14", size=44, rot=-3, mode="white"),
-    dict(type="arrow", a=dict(geo=KAR), b=dict(geo=DEL), gap=20, t0="w13:karachi", t1="p14", grow=0.7, color=(255, 255, 255)),
-    dict(type="arrow", a=dict(geo=DEL), b=dict(geo=MUM), gap=20, t0="w13:delhi", t1="p14", grow=0.7, color=(255, 255, 255)),
-    # ---- 14/15  one network, one ticket
-    dict(type="tag", text="ONE RAILWAY NETWORK", screen=(360, 250), t0="w14:one", t1="p15", size=42, rot=-3, mode="blue"),
-    dict(type="icon", kind="check", geo=DEL, dy=-130, t0="w15:one", t1="p16", r=62, fill=GREEN, world=32, rmin=44, rmax=84),
-    dict(type="tag", text="ONE TICKET", screen=(360, 350), t0="w15:one", t1="p16", size=84, rot=4, mode="yellow"),
-    # ---- 16-18  sister ports, Arabian Sea
-    dict(type="icon", kind="ship", geo=KAR, dx=-70, dy=-20, t0="w16:karachi", t1="p19", r=58, fill=TEAL, world=40, rmin=40, rmax=84, bob=4),
-    dict(type="icon", kind="ship", geo=MUM, dx=-70, dy=-20, t0="w16:mumbai", t1="p19", r=58, fill=TEAL, world=40, rmin=40, rmax=84, bob=4, phase=1.5),
-    dict(type="tag", text="KARACHI", geo=KAR, dx=-30, dy=-130, t0="w16:karachi", t1="p19", size=48, rot=-4, mode="white"),
-    dict(type="tag", text="MUMBAI", geo=MUM, dx=-30, dy=-130, t0="w16:mumbai", t1="p19", size=48, rot=4, mode="white"),
-    dict(type="tag", text="ONE ECONOMY", screen=(360, 260), t0="p17", t1="p19", size=80, rot=-4, mode="blue"),
-    dict(type="poly", coords=[(66.7, 24.7), (67.4, 24.0), (68.5, 23.5), (69.0, 22.3), (70.4, 20.9), (72.0, 20.8), (72.6, 20.5), (72.8, 19.1), (73.4, 17.0), (74.0, 14.8), (74.8, 12.8), (75.8, 10.5), (76.6, 8.8), (77.4, 8.1), (75.0, 6.5), (68.0, 6.5), (60.0, 9.0), (57.0, 14.0), (57.5, 18.5), (58.6, 20.6), (60.6, 22.6), (62.5, 24.7), (66.7, 25.0)], color=(70, 220, 240), line=(190, 250, 255), alpha=0.38, t0="w18:across", t1="p19", fade=0.4, glow=False),
-    dict(type="arrow", a=dict(geo=KAR, dx=-60, dy=-20), b=dict(geo=MUM, dx=-60, dy=-20), gap=70, t0="w18:shipping", t1="p19", grow=1.0, color=(255, 255, 255)),
-    dict(type="tag", text="ARABIAN SEA", geo=(65.0, 21.5), t0="w18:arabian", t1="p19", size=54, rot=-6, mode="white"),
-    # ---- 19-24  cricket
-    dict(type="icon", kind="ball", geo=(74.0, 26.0), t0="w19:cricket", t1="p21", r=70, fill=RED, world=22, rmin=50, rmax=90, bob=5),
-    dict(type="tag", text="CRICKET", screen=(360, 250), t0="w19:and", t1="p20", size=104, rot=-5, mode="red"),
-    dict(type="tag", text="ONE NATIONAL TEAM", screen=(360, 250), t0="w20:one", t1="p21", size=46, rot=4, mode="blue"),
-    dict(type="tag", text="ONE BATTING LINEUP", screen=(360, 250), t0="w21:batting", t1="w22:lahore", size=44, rot=-3, mode="blue"),
-    dict(type="badge", geo=LAH, t0="w22:lahore", t1="p24e", fade=0.4, r=44, world=24, exp=0.5, rmin=30, rmax=60, shape="circle", cap=(170, 40, 40)),
-    dict(type="badge", geo=DEL, t0="w22:delhi", t1="p24e", fade=0.4, r=44, world=24, exp=0.5, rmin=30, rmax=60, shape="circle", cap=(40, 90, 170)),
-    dict(type="badge", geo=MUM, t0="w22:mumbai", t1="p24e", fade=0.4, r=44, world=24, exp=0.5, rmin=30, rmax=60, shape="circle", cap=(30, 130, 70)),
-    dict(type="tag", text="LAHORE", geo=LAH, dy=60, t0="w22:lahore", t1="p23", size=40, rot=-3, mode="white"),
-    dict(type="tag", text="DELHI", geo=DEL, dy=60, t0="w22:delhi", t1="p23", size=40, rot=3, mode="white"),
-    dict(type="tag", text="MUMBAI", geo=MUM, dy=60, t0="w22:mumbai", t1="p23", size=40, rot=-3, mode="white"),
-    dict(type="arrow", a=dict(geo=LAH, dy=-70), b=dict(geo=DEL, dy=-70), gap=50, t0="w23:rivalry", t1="p25", grow=0.8, color=(214, 36, 46), width=6),
-    dict(type="tag", text="CITY vs CITY", screen=(360, 250), t0="w24:your", t1="p25", size=88, rot=4, mode="red"),
-    # ---- 25-27  Bollywood + Lahore studios
-    dict(type="pin", geo=MUM, t0="p25", t1="p27"),
-    dict(type="tag", text="BOLLYWOOD", geo=MUM, dy=-140, t0="w25:bollywood", t1="w25:lahore+0.2", size=72, rot=-5, mode="red"),
-    dict(type="pin", geo=LAH, t0="w25:lahore", t1="p28"),
-    dict(type="tag", text="LAHORE STUDIOS", geo=LAH, dy=-130, t0="w25:lahore", t1="p28", size=58, rot=4, mode="blue"),
-    dict(type="tag", text="BOLLYWOOD", geo=MUM, dy=-60, t0="w25:lahore+0.2", t1="p28", size=44, rot=-3, mode="red"),
-    dict(type="tag", text="ONE GIANT INDUSTRY", screen=(360, 250), t0="w26:one", t1="p28", size=44, rot=-3, mode="blue"),
-    dict(type="counter", fmt="{n} MILLION", final_fmt="HUNDREDS OF MILLIONS", n0=100, n1=900, screen=(360, 350), c0="w27:audience", c1="w27:millions", t0="p27", t1="p28", size=52, mode="white", final_mode="yellow", rot=3),
-    # ---- 28-30  Indus
-    dict(type="poly", coords=[(81.5, 31.25), (79.5, 32.6), (77.7, 34.1), (77.5, 34.25), (75.7, 35.35), (74.7, 35.75), (73.6, 35.2), (72.9, 34.4), (72.3, 33.95), (71.6, 33.0), (70.9, 31.8), (70.8, 30.5), (69.8, 28.5), (68.9, 27.7), (68.3, 25.4), (67.6, 24.1),
-                                      (67.4, 24.2), (68.1, 25.4), (68.7, 27.7), (69.6, 28.5), (70.6, 30.5), (70.7, 31.8), (71.4, 33.0), (72.1, 34.0), (72.7, 34.5), (73.4, 35.35), (74.7, 35.95), (75.7, 35.5), (77.4, 34.4), (77.7, 34.3), (79.4, 32.8), (81.4, 31.35)],
-         color=(60, 200, 255), line=(190, 245, 255), alpha=0.75, t0="w28:indus", t1="p31", fade=0.6),
-    dict(type="tag", text="INDUS RIVERS", screen=(360, 240), t0="w28:indus", t1="w29:by", size=76, rot=-4, mode="white"),
-    dict(type="tag", text="ONE GOVERNMENT", screen=(360, 240), t0="w29:one", t1="p30", size=66, rot=3, mode="blue"),
-    dict(type="tag", text="HIMALAYAS", geo=(77.0, 34.3), dy=-90, t0="w30:himalayas", t1="w30:arabian", size=54, rot=-4, mode="white"),
-    dict(type="tag", text="ARABIAN SEA", geo=(66.2, 23.3), dy=-40, t0="w30:arabian", t1="p31", size=54, rot=4, mode="white"),
-    # ---- 31-33  passport, weekend, no visa
-    dict(type="icon", kind="passport", screen=(360, 430), t0="w31:one", t1="p32", r=70, fill=ROYAL),
-    dict(type="tag", text="ONE PASSPORT", screen=(360, 250), t0="w31:one", t1="p32", size=72, rot=-4, mode="blue"),
-    dict(type="pin", geo=LAH, t0="w32:lahore", t1="p34"),
-    dict(type="tag", text="LAHORE", geo=LAH, dy=-80, t0="w32:lahore", t1="p34", size=58, rot=4, mode="white"),
-    dict(type="tag", text="WEEKEND TRIP", screen=(360, 250), t0="w32:weekend", t1="p33", size=70, rot=-4, mode="yellow"),
-    dict(type="icon", kind="passport", screen=(360, 430), t0="p33", t1="p34", r=70, fill=BLUE, fill_to=RED, t_change="w33:visa", slash_t0="w33:visa+0.2"),
-    dict(type="tag", text="NO VISA NEEDED", screen=(360, 250), t0="p33", t1="p34", size=64, rot=4, mode="red"),
-    # ---- 34/35  one flag on every border post
-    dict(type="tag", text="ONE FLAG", screen=(360, 250), t0="w34:one", t1="p36", size=100, rot=-4, mode="blue"),
-    dict(type="icon", kind="flag", geo=(74.57, 31.60), t0="w34:flag", t1="p36", r=34, fill=BLUE, world=26, rmin=24, rmax=40, bob=3),
-    dict(type="icon", kind="flag", geo=(74.6, 32.8), t0="w34:flag+0.3", t1="p36", r=34, fill=BLUE, world=26, rmin=24, rmax=40, bob=3, phase=1),
-    dict(type="icon", kind="flag", geo=(73.9, 29.9), t0="w34:over", t1="p36", r=34, fill=BLUE, world=26, rmin=24, rmax=40, bob=3, phase=2),
-    dict(type="icon", kind="flag", geo=(71.2, 27.4), t0="w34:every", t1="p36", r=34, fill=BLUE, world=26, rmin=24, rmax=40, bob=3, phase=3),
-    dict(type="icon", kind="flag", geo=(70.0, 25.6), t0="w34:border", t1="p36", r=34, fill=BLUE, world=26, rmin=24, rmax=40, bob=3, phase=4),
-    dict(type="icon", kind="flag", geo=(68.6, 23.9), t0="w34:post", t1="p36", r=34, fill=BLUE, world=26, rmin=24, rmax=40, bob=3, phase=5),
-    dict(type="tag", text="???", screen=(360, 340), t0="w35:nobody", t1="p36", size=150, rot=5, mode="yellow"),
-    dict(type="tag", text="WHAT WOULD IT LOOK LIKE?", screen=(360, 250), t0="w35:what", t1="p36", size=34, rot=-3, mode="white"),
-    # ---- 36-39  fantasy -> real life -> close on the map
-    dict(type="tag", text="JUST A FANTASY", screen=(360, 250), t0="w36:just", t1="p37", size=62, rot=-4, mode="white"),
-    dict(type="country", names=["India"], color=(255, 150, 40), alpha=0.50, t0="w37:real", t1="p38+0.8", fade=0.4),
-    dict(type="country", names=["Pakistan"], color=(30, 170, 80), alpha=0.55, t0="w37:real", t1="p38+0.8", fade=0.4),
-    dict(type="tag", text="REAL LIFE", screen=(360, 250), t0="w37:real", t1="p38", size=96, rot=4, mode="red"),
-    dict(type="tag", text="A DIFFERENT ROAD", screen=(360, 370), t0="w37:different", t1="p38", size=56, rot=-4, mode="white"),
-    dict(type="pin", geo=LAH, t0="w39:close", t1="p39e+0.4"),
-    dict(type="pin", geo=AMR, t0="w39:close", t1="p39e+0.4"),
-    dict(type="tag", text="LAHORE", geo=LAH, dx=-140, dy=-150, t0="w39:close", t1="p39e+0.4", size=52, rot=-5, mode="white"),
-    dict(type="tag", text="AMRITSAR", geo=AMR, dx=140, dy=-150, t0="w39:close", t1="p39e+0.4", size=52, rot=5, mode="white"),
-    dict(type="tag", text="50 KM", screen=(360, 300), t0="w39:neighbors", t1="p39e+0.4", size=100, rot=-4, mode="red"),
+ dict(type="badge", geo=(86.9,28.0), t0=0.12, t1=2.2, fade=0.4, r=52, world=14, exp=1.15, rmin=20, rmax=270, shape="hex", spin=-34),
+ poly(ARC, 0.8, "w1:gone", (255,214,64), (255,240,150)),
+ top("WHAT IF?", "w0:vanished", "p0e", "red", 84),
+ *[icon("mountain", g, "p1+%.2f" % (i*0.08), "w1:gone+%.2f" % (i*0.07), 40, (50,90,190)) for i, g in enumerate(PEAKS)],
+ tag("HIGHEST WALL ON EARTH", (84,34.5), "w1:highest", "w1:gone", 46, "yellow"),
+ poly(ARC, "w1:gone", "p2e", (20,20,30), (255,70,70), 0.15),
+ top("GONE", "w1:gone", "p1e", "red", 96),
+ country("India", "w2:India", "p2e", (255,150,40)), country("Pakistan", "w2:Pakistan", "p2e", (40,190,90)),
+ tag("INDIA", (78.5,23), "w2:India", "p2e", 64), tag("PAKISTAN", (69,29.5), "w2:Pakistan", "p2e", 52),
+ top("WIDE OPEN", "w2:wide", "p2e", "yellow", 76),
+
+ top("1. THE COLD", "p3", "p3e+0.2", "blue"),
+ poly(ARC, "p3", "p4e", (80,130,255), (190,220,255)),
+ *[arrow((x,45), (x-1,36), "w4:block+%.1f" % i0, "p4e") for i0, x in ((0,72),(0.2,81),(0.4,90))],
+ tag("CENTRAL ASIA", (78,42), "w4:Central", "p4e", 52, "blue"),
+ *[arrow((x,39), (x,25), "p5+%.1f" % i0, "p5e") for i0, x in ((0,72),(0.3,79),(0.6,86))],
+ dict(type="frost", geo=(78,29), rx=9, ry=4, snow=True, t0="w5:dry", t1="p5e"),
+ top("COLD, DRY AIR", "w5:cold", "p5e", "white", 58),
+
+ top("2. THE MONSOON", "p6", "p6e+0.3", "blue"),
+ *[arrow(a, b, "p7+%.1f" % i0, "p7e", (110,230,255)) for i0, a, b in ((0,(68,12),(76,23)),(0.3,(88,11),(86,23)),(0.6,(92,17),(82,27)))],
+ icon("drop", (82,24), "w7:moist", "p7e", 60), poly(ARC, "p7", "p7e", (255,214,64), (255,240,150)),
+ top("CLIMATE MODEL", "w8:climate", "p9e", "blue", 50),
+ dict(type="counter", fmt="Height {n}%", n0=100, n1=20, c0="w8:lower", c1="p9e", final_mode="yellow", screen=(360,300), t0="w8:Himalayas", t1="p9e", size=70),
+ poly(ARC, "p8", "w8:lower", (255,214,64), (255,240,150)), poly(ARC, "w8:lower", "p9e", (20,20,30), (255,90,90), 0.12),
+ dict(type="rain", geo=(82,24), t0="p9", t1="p10e", dry0="w10:rains", w=520, h=380),
+ top("MONSOON WEAKENS", "w9:weaker", "p9e", "red", 54, 420),
+ top("LESS RAIN?", "w10:rains", "p10e", "red", 76),
+
+ top("3. THE RIVERS", "p11", "p11e+0.2", "blue"),
+ river(INDUS, "w12:Indus", "p16e"), river(GANGES, "w12:Ganges", "p13e"), river(BRAHMA, "w12:Brahmaputra", "p13e"),
+ tag("INDUS", (70,31), "w12:Indus", "p13e", 46, "blue"), tag("GANGES", (81,23), "w12:Ganges", "p13e", 46, "blue"), tag("BRAHMAPUTRA", (91,32.5), "w12:Brahmaputra", "p13e", 40, "blue"),
+ poly(ARC, "p13", "p13e", (255,214,64), (255,240,150)),
+ *[icon("mountain", g, "w13:mountains+%.2f" % (i*0.05), "p13e", 32, (50,90,190)) for i, g in enumerate(PEAKS[2:6])],
+ tag("INDUS FIRST", (71,31), "w14:first", "p14e", 60, "red", dy=-70),
+ poly(IBASIN, "p15", "p16e", (40,190,90), (150,255,150)),
+ top("PRE-MONSOON", "w15:pre-monsoon", "p15e", "white", 56),
+ dict(type="counter", fmt="{n}%", final_fmt="UP TO {n}%", n0=0, n1=60, c0="p16", c1="p16+1.3", screen=(360,230), t0="p16", t1="p16e", size=100),
+ top("from snow + glacier melt", "w16:snow", "p16e", "blue", 36, 340),
+ icon("drop", (71,29), "w16:water", "p16e", 56), icon("mountain", (73.5,34), "w16:glacier", "p16e", 56, (50,90,190)),
+
+ river(GANGES, "p17", "p19e", (80,210,255), 9), tag("GANGES", (82,26), "p17", "p17e", 56, "blue", dy=-60),
+ top("LESS MELTWATER", "w17:less", "p17e", "white", 54),
+ dict(type="rain", geo=(83,26), t0="p18", t1="p19e", dry0="w19:weakens", w=600, h=420),
+ top("FED BY MONSOON", "w18:monsoon", "p18e", "blue", 54),
+ river(GANGES, "w19:does", "p19e", (210,160,90), 9), top("RIVER WEAKENS", "w19:river", "p19e", "red", 60),
+
+ poly(PLAIN, "p20", "p22e", (40,190,90), (150,255,150)),
+ *[icon("wheat", g, "w20:Farms+%.2f" % (i*0.12), "p20e", 40, (30,170,80)) for i, g in enumerate([(72,30),(76,29.5),(80,27),(85,25.8)])],
+ dict(type="counter", fmt="{n} million", n0=0, n1=129, c0="w21:129", c1="w21:million:e+0.3", final_mode="yellow", screen=(360,230), t0="w21:129", t1="p22e", size=90),
+ top("FARMERS", "w21:farmers", "p22e", "white", 56, 340),
+ river(INDUS, "w21:Indus", "p23e"), river(GANGES, "w21:Ganges", "p22e"),
+ icon("drop", (77,29), "w22:snow", "p22e", 56),
+ poly(IBASIN, "p23", "p23e", (40,190,90), (150,255,150), 0.45),
+ *[river(c, "w23:irrigation+%.2f" % (i*0.12), "p23e", (150,235,255), 4) for i, c in enumerate([[(71.6,32.8),(73,31.5),(74,30)],[(71,31.5),(72.5,30),(73,28.5)],[(70.5,30),(71.5,28.5),(71,27)],[(69.5,28),(70.5,26.5),(70,25)],[(68.6,27),(67.8,25.8),(68.2,24.8)]])],
+ top("LARGEST IRRIGATION SYSTEM", "w23:largest", "p23e", "blue", 36),
+
+ poly(IBASIN, "p24", "p24e", (190,140,70), (255,200,120), 0.55), top("DRY FIELDS", "w24:dry", "p24e", "red", 72),
+ poly(WHEAT, "p25", "w25:shrink", (240,200,50), (255,235,130), 0.45), poly(WHEAT2, "w25:shrink", "p25e", (240,200,50), (255,235,130), 0.55),
+ icon("wheat", (76,29.5), "p25", "p25e", 70, (200,150,20)), top("WHEAT SHRINKS", "w25:shrink", "p25e", "red", 60),
+ country("India", "w26:both", "p26e", (255,150,40)), country("Pakistan", "w26:both", "p26e", (40,190,90)),
+ tag("INDIA", (79,23), "w26:both", "p26e", 60), tag("PAKISTAN", (69,29), "w26:both", "p26e", 50), top("TOGETHER", "w26:together", "p26e", "yellow", 76),
+
+ top("THOUGHT EXPERIMENT", "w27:thought", "p27e", "blue", 46),
+ poly(ARC, "p28", "p30e", (255,214,64), (255,240,150)),
+ *[icon("mountain", g, "w28:Mountains+%.2f" % (i*0.1), "p29e", 40, (50,90,190)) for i, g in enumerate(PEAKS)],
+ top("MILLIONS OF YEARS", "w28:millions", "p28e", "yellow", 54), top("NOT OVERNIGHT", "w29:vanish", "p29e", "white", 58),
+ icon("drop", (78,25), "w30:weather", "p30e", 54, dx=-40), river(INDUS, "w30:water", "p30e"), river(GANGES, "w30:water", "p30e"),
+ icon("wheat", (84,25.5), "w30:food", "p30e", 54, (30,170,80)),
+ top("WEATHER", "w30:weather", "w30:water", "white", 70), top("WATER", "w30:water", "w30:food", "blue", 70), top("FOOD", "w30:food", "p30e", "yellow", 70),
 ]
 
-FINALE = dict(t0=60.45, pills=[("1.7 BILLION PEOPLE", 60.52), ("1 CURRENCY", 62.35), ("1 WHAT-IF", 63.08)],
-              spin=(58, 14, 78, 26), spin_dur=3.4, route=False, show_route=False, home_pin=True)
+FINALE = dict(t0="p31", pills=[("3 RIVERS", "w32:3"), ("2 COUNTRIES", "w33:2"), ("1 WALL", "w34:1")], spin=(55,12,84,28), spin_dur=2.5, route=False, home_pin=False)

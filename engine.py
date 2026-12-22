@@ -295,24 +295,6 @@ def draw_icon(img, kind, cx, cy, k, col, bg):
         for i in range(1, 4):
             x0 = cx - 26 * k + i * 13.2 * k - 0.8 * k
             cv2.line(img, (int(x0), int(cy - 30 * k)), (int(x0), int(cy - 6 * k)), bg, max(1, int(2 * k)), AA)
-    elif kind == "train":
-        cv2.fillPoly(img, [_S([[-46, 26], [-46, -22], [-30, -38], [30, -38], [46, -22], [46, 26]], k, cx, cy)], col, AA)
-        for dx in (-20, 20):
-            cv2.rectangle(img, (int(cx + (dx - 11) * k), int(cy - 24 * k)), (int(cx + (dx + 11) * k), int(cy - 4 * k)), bg, -1, AA)
-        cv2.rectangle(img, (int(cx - 38 * k), int(cy + 8 * k)), (int(cx + 38 * k), int(cy + 14 * k)), bg, -1, AA)
-        for dx in (-26, 26):
-            cv2.circle(img, (int(cx + dx * k), int(cy + 34 * k)), max(3, int(8 * k)), col, -1, AA)
-        cv2.line(img, (int(cx - 52 * k), int(cy + 46 * k)), (int(cx + 52 * k), int(cy + 46 * k)), col, max(2, int(5 * k)), AA)
-    elif kind == "ball":
-        cv2.circle(img, (int(cx), int(cy)), int(34 * k), col, -1, AA)
-        cv2.ellipse(img, (int(cx - 34 * k), int(cy)), (int(34 * k), int(34 * k)), 0, -50, 50, bg, max(2, int(5 * k)), AA)
-        cv2.ellipse(img, (int(cx + 34 * k), int(cy)), (int(34 * k), int(34 * k)), 0, 130, 230, bg, max(2, int(5 * k)), AA)
-    elif kind == "flag":
-        cv2.line(img, (int(cx - 22 * k), int(cy - 42 * k)), (int(cx - 22 * k), int(cy + 44 * k)), col, max(3, int(8 * k)), AA)
-        xs = np.linspace(0, 62, 16)
-        top = [[cx - 22 * k + x * k, cy - 40 * k + 5 * k * math.sin(x / 10)] for x in xs]
-        bot = [[cx - 22 * k + x * k, cy + 6 * k + 5 * k * math.sin(x / 10)] for x in xs[::-1]]
-        cv2.fillPoly(img, [np.array(top + bot, np.int32)], col, AA)
     elif kind == "jail":
         cv2.rectangle(img, (int(cx - 32 * k), int(cy - 40 * k)), (int(cx + 32 * k), int(cy + 40 * k)), col, max(2, int(6 * k)), AA)
         for dx in (-19, -6.5, 6.5, 19):
@@ -332,6 +314,18 @@ def draw_icon(img, kind, cx, cy, k, col, bg):
             cv2.circle(img, (int(x2), int(y2)), max(2, int(5 * k)), col, -1, AA)
         for dx, dy in ((-7, -6), (6, -2), (-2, 8)):
             cv2.circle(img, (int(cx + dx * k), int(cy + dy * k)), int(4 * k), bg, -1, AA)
+    elif kind == "mountain":
+        cv2.fillPoly(img, [_S([[-58, 34], [-18, -36], [4, 2], [18, -18], [58, 34]], k, cx, cy)], col, AA)
+        cv2.polylines(img, [_S([[-30, -14], [-20, -8], [-14, -18], [-7, -16]], k, cx, cy)], False, bg, max(1, int(4 * k)), AA)
+    elif kind == "drop":
+        cv2.circle(img, (int(cx), int(cy + 12 * k)), int(26 * k), col, -1, AA)
+        cv2.fillPoly(img, [_S([[-23, 1], [0, -44], [23, 1]], k, cx, cy)], col, AA)
+    elif kind == "wheat":
+        cv2.line(img, (int(cx), int(cy + 44 * k)), (int(cx), int(cy - 30 * k)), col, max(2, int(5 * k)), AA)
+        for dy in (-22, -4, 14):
+            for sx in (-1, 1):
+                cv2.ellipse(img, (int(cx + sx * 13 * k), int(cy + dy * k)), (int(15 * k), int(7 * k)), sx * -40, 0, 360, col, -1, AA)
+        cv2.ellipse(img, (int(cx), int(cy - 36 * k)), (int(7 * k), int(14 * k)), 0, 0, 360, col, -1, AA)
     elif kind == "check":
         cv2.polylines(img, [_S([[-26, 2], [-8, 22], [28, -20]], k, cx, cy)], False, col, max(3, int(12 * k)), AA)
     elif kind == "house":
@@ -542,6 +536,8 @@ def _words():
 
 
 WORDS = _words()
+if cfg("WORD_TIMES", None):   # exact per-word times from forced alignment
+    WORDS = [[(w, a, b) for w, (a, b) in zip(p[0].split(), ts)] for p, ts in zip(S.PHRASES, S.WORD_TIMES)]
 
 
 def key(w):
@@ -986,7 +982,36 @@ def pl_arrow_label(pil, ev, cam, t, tip, ctx):
     d3.text((min(max(e[0] - w / 2, 12), W - w - 12), e[1] - 70), ev["label"], font=f2, fill=(255, 255, 255), stroke_width=5, stroke_fill=(6, 12, 24))
 
 
-CV_TYPES = dict(icon=cv_icon, badge=cv_badge, pin=cv_pin, poly=cv_poly, country=cv_country, water=cv_water, frost=cv_frost, arrow=cv_arrow, confetti=cv_confetti)
+def cv_line(img, ev, cam, t, tip, ctx):
+    """Static river / border line that fades in (no travelling tip)."""
+    a = fade_of(ev, t) * smooth((t - ev["t0"]) / 0.35)
+    if a <= 0.01:
+        return
+    runs = clip_runs(np.array([G(lo, la) for lo, la in ev["coords"]]), cam)
+    ov = img.copy()
+    w = ev.get("width", 7)
+    cv2.polylines(ov, runs, False, C(10, 30, 60), w + 5, cv2.LINE_AA, 4)
+    cv2.polylines(ov, runs, False, C(*ev.get("color", (80, 210, 255))), w, cv2.LINE_AA, 4)
+    cv2.addWeighted(ov, a, img, 1 - a, 0, img)
+
+
+def cv_rain(img, ev, cam, t, tip, ctx):
+    p = anchor(ev, cam, tip)
+    a = fade_of(ev, t) * smooth((t - ev["t0"]) / 0.4)
+    if p is None or a <= 0.01:
+        return
+    k = 1.0
+    if "dry0" in ev:          # rain thins out
+        k = 1 - 0.88 * smooth((t - RT(ev["dry0"])) / 1.2)
+    ov = img.copy()
+    for i, (x_, y_, r_) in enumerate(SNOW[:int(len(SNOW) * k)]):
+        x = p[0] + (x_ - 0.5) * ev.get("w", 440)
+        y = p[1] + ((y_ + t * (1.1 + r_)) % 1 - 0.5) * ev.get("h", 300)
+        cv2.line(ov, (int(x), int(y)), (int(x - 6), int(y + 22)), C(170, 225, 255), 3, cv2.LINE_AA)
+    cv2.addWeighted(ov, 0.85 * a, img, 1 - 0.85 * a, 0, img)
+
+
+CV_TYPES = dict(line=cv_line, rain=cv_rain, icon=cv_icon, badge=cv_badge, pin=cv_pin, poly=cv_poly, country=cv_country, water=cv_water, frost=cv_frost, arrow=cv_arrow, confetti=cv_confetti)
 PIL_TYPES = dict(tag=pl_tag, counter=pl_counter, bubble=pl_bubble, arrow=pl_arrow_label)
 for _e in EVENTS:
     if _e["type"] not in CV_TYPES and _e["type"] not in PIL_TYPES:
@@ -1037,17 +1062,11 @@ def render_globe(t, fin):
         py = cy - R * (math.cos(lat0) * np.sin(la) - math.sin(lat0) * np.cos(la) * np.cos(lo))
         return px, py, cosc
 
-    if not fin.get("show_route", True):
-        ROUTE_ = ROUTE[:2]
-    else:
-        ROUTE_ = ROUTE
-    lons = ROUTE_[:, 0].copy(); lons = np.where(lons > 180, lons - 360, lons)
-    lats = yinv(ROUTE_[:, 1])
+    lons = ROUTE[:, 0].copy(); lons = np.where(lons > 180, lons - 360, lons)
+    lats = yinv(ROUTE[:, 1])
     f = smooth((k - 0.2) / fin.get("route_dur", 2.9)) if fin.get("route", True) else 1.0
-    n = max(2, int(len(ROUTE_) * f))
-    if not fin.get("show_route", True):
-        n = 0
-    px, py, cc = proj(lons[:n], lats[:n]) if n else ([], [], [])
+    n = max(2, int(len(ROUTE) * f)) if fin.get("route", True) else 0
+    px, py, cc = proj(lons[:n], lats[:n])
     run = []
     for x, y, c_ in zip(px, py, cc):
         if c_ > 0.03:
@@ -1172,7 +1191,7 @@ def main():
     open(lst, "w").write("".join(f"file '{p}'\n" for p in parts))
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst]
     if os.path.exists(AUDIO):
-        cmd += ["-i", AUDIO, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", args.out]
+        cmd += ["-i", AUDIO, "-af", "apad", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", args.out]
     else:
         print("NOTE: assets/" + os.path.basename(AUDIO) + " not found -> silent video")
         cmd += ["-c:v", "copy", args.out]
